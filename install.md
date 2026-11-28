@@ -45,7 +45,7 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
 
    Install the plugin for each app whose command is on the PATH:
    - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`.
-   - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`.
+   - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
    When the marketplace is already added, go on to the install. When an install fails with E401, tell the user their licence key didn't work and to reply to the email their key came in. Stop here.
 
 5. Tell the user to start a new session and type "Set up AI That Works".
