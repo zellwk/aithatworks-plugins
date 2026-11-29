@@ -7,9 +7,9 @@
       "name": "atw",
       "source": {
         "source": "npm",
-        "package": "@aithatworks/atw",
-        "version": "3.1.3",
-        "registry": "https://registry.useaithatworks.com"
+        "package": "@useaithatworks/atw",
+        "version": "3.3.0",
+        "registry": "https://registry.npmjs.org"
       },
       "description": "AI That Works skills: email triage, drafting and replies, a browser your AI can use, and setup.",
       "category": "productivity"
