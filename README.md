@@ -1,6 +1,6 @@
 # AI That Works plugins
 
-The plugin catalog for AI That Works members. Installing a plugin needs a member licence key.
+The plugin catalog for AI That Works members. The install checks the member's licence key before it installs anything.
 
 ## Add the catalog
 
