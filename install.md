@@ -5,9 +5,12 @@ Install the AI That Works plugin on this computer for the user. Run each step yo
 Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system. On Windows, run every command in PowerShell, and:
 
 - Install Git, Node and the Claude Code command with Scoop. Scoop installs apps for the current user, so Windows asks for no approval.
-- Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; irm get.scoop.sh | iex`. Its installer refuses to run as administrator, so run it in a PowerShell without administrator rights.
+- Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; iex "& {$(irm get.scoop.sh)} -RunAsAdmin"`. The `-RunAsAdmin` lets Scoop's installer run when this app runs as administrator.
+- When Scoop's installer stops because of the execution policy or "FullLanguage mode", this computer's IT settings block it. Tell the user their IT team has to allow PowerShell scripts for their account. Stop here.
 - Once you have installed Scoop or anything with it, start every command with this line, so the command finds what Scoop installed: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When a check still can't find what Scoop installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
 - When PowerShell refuses to run `npm` because running scripts is disabled, run `npm.cmd` in its place.
+
+In Codex, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
 
 1. Check the licence key with AI That Works:
    - macOS: `curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
