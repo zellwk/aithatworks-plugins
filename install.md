@@ -4,9 +4,9 @@ Install the AI That Works plugin on this computer for the user. Run each step yo
 
 Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system. On Windows, run every command in PowerShell, and:
 
-- Before your first `winget` command, run `winget --version`. When it fails, run `Start-Process "ms-windows-store://pdp/?productid=9NBLGGH4NNS1"`, ask the user to click Get or Update on App Installer, and wait until they say it has finished.
-- When a command makes Windows ask "Do you want to allow this app to make changes to your device?", ask the user to click Yes, and wait until they say it's done.
-- After a `winget install` or `winget upgrade`, refresh the PATH in the same command as your next check, by putting this line in front of it: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When the check still can't find what winget installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
+- Install Git, Node and the Claude Code command with Scoop. Scoop installs apps for the current user, so Windows asks for no approval.
+- Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; irm get.scoop.sh | iex`. Its installer refuses to run as administrator, so run it in a PowerShell without administrator rights.
+- Once you have installed Scoop or anything with it, start every command with this line, so the command finds what Scoop installed: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When a check still can't find what Scoop installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
 - When PowerShell refuses to run `npm` because running scripts is disabled, run `npm.cmd` in its place.
 
 1. Check the licence key with AI That Works:
@@ -26,7 +26,7 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
      - Run `xcode-select --install`. It opens a macOS window that installs git.
      - Tell the user to click Install in that window, and to reply once the install finishes.
      - When they reply, run `git --version` again.
-   - Windows: run `winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements`. Then refresh the PATH and run `git --version` again.
+   - Windows: run `scoop install git -u`. The `-u` stops Scoop from updating itself first, which needs Git. Then run `git --version` again.
 
 3. Run `node --version`. When it prints v22 or later, go to step 4. Otherwise:
    - macOS:
@@ -40,9 +40,8 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
        - Tell the user that once the installer finishes, they need to quit this app completely, open it again, and paste this prompt again.
        - Stop here.
    - Windows:
-     - When Node is missing, run `winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements`.
-     - When it prints an older version, run `winget upgrade -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements`.
-     - Then refresh the PATH and run `node --version` again. When it still prints an older version, tell the user another Node is in the way, and stop.
+     - Run `scoop install nodejs-lts`, then `scoop update nodejs-lts`. The second command updates Node when Scoop already has it.
+     - Then run `node --version` again. When it still prints an older version, tell the user another Node is in the way, and stop.
 
 4. Run `npm config set allow-remote all`. Every member's setup includes it, so set it without asking the user. When it fails with "not a valid npm option", run `npm config get userconfig`, then:
    - macOS: Add `allow-remote=all` as its own line at the end of the file it prints.
@@ -50,7 +49,7 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
 
 5. When neither `claude` nor `codex` is on the PATH:
    - macOS: tell the user, and stop here.
-   - Windows: install the Claude Code command with `winget install -e --id Anthropic.ClaudeCode --accept-source-agreements --accept-package-agreements`. The Code tab in the Claude desktop app doesn't add it. Then refresh the PATH and run `claude --version`.
+   - Windows: install the Claude Code command with `scoop install claude-code`. The Code tab in the Claude desktop app doesn't add it. Then run `claude --version`.
 
    Install the plugin for each app whose command is on the PATH:
    - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`.
