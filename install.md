@@ -47,13 +47,17 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
    - macOS: Add `allow-remote=all` as its own line at the end of the file it prints.
    - Windows: Append the line as ASCII with `Add-Content -Encoding ascii -Path "<that file>" -Value ([Environment]::NewLine + 'allow-remote=all')`. Use this command in place of `>` or `>>`, which write UTF-16 in Windows PowerShell, and npm ignores a UTF-16 `.npmrc`.
 
-5. When neither `claude` nor `codex` is on the PATH:
-   - macOS: tell the user, and stop here.
-   - Windows: install the Claude Code command with `scoop install claude-code`. The Code tab in the Claude desktop app doesn't add it. Then run `claude --version`.
+5. When neither `claude` nor `codex` is on the PATH, install the command for the app you're running in. The Claude desktop app doesn't add `claude`.
+   - Claude Code on macOS: run `curl -fsSL https://claude.ai/install.sh | bash`. The installer puts `claude` in `~/.local/bin` and leaves PATH as it is. When `~/.zshrc` lacks the line `export PATH="$HOME/.local/bin:$PATH"`, add it. For the rest of this install, run `~/.local/bin/claude` in place of `claude`. Then run `~/.local/bin/claude --version`.
+   - Claude Code on Windows: run `scoop install claude-code`. Then run `claude --version`.
+   - Codex on macOS: run `curl -fsSL https://chatgpt.com/codex/install.sh | sh`. The installer puts `codex` in `~/.local/bin` and adds that folder to `~/.zshrc`. For the rest of this install, run `~/.local/bin/codex` in place of `codex`. Then run `~/.local/bin/codex --version`.
+   - Codex on Windows: run `scoop install codex`. Then run `codex --version`.
 
    Install the plugin for each app whose command is on the PATH:
    - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`.
    - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
    When the marketplace is already added, go on to the install.
 
-6. Tell the user to start a new session and type "Set up AI That Works".
+6. Tell the user to start a new session and type "Set up AI That Works". On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
+   - In a desktop app, tell the user to quit the app and open it again.
+   - In a terminal, tell them to close this window and run `claude` or `codex` in a new one.
