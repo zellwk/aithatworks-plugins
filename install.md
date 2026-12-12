@@ -1,8 +1,29 @@
 Install the AI That Works plugin on this computer for the user. Run each step yourself. Check that each step worked before you go to the next one. Tell the user in plain words what you did. Ask the user only when a step needs them: a click, a password, or an installer window.
 
+When a step fails, tell the user what failed. Then show every command you ran for that step and exactly what each one printed, including the ones that worked.
+
 <KEY> below is the licence key the user gave you in their message.
 
-Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system. On Windows, run every command in PowerShell, and:
+Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system.
+
+In Codex on Windows, check your sandbox mode in your own instructions before you run anything else, because the sandbox blocks this install. When it's `danger-full-access`, go on. When it's any other mode, run nothing, send the user only this message, and wait for their reply:
+
+> Before I install anything, I need your permission.
+>
+> 1. Under the message box, click "Ask for approval" and choose "Full access". This lets me install things and change files on this computer without asking each time.
+> 2. If you don't see "Full access", open Settings, click General, and turn on "Full access" under Permissions. Then come back here and choose it.
+> 3. Reply "done".
+
+When they reply, check your sandbox mode again. When it's `danger-full-access`, go on. Otherwise, run nothing, send the user only this message, and stop:
+
+> This chat still can't set things up, so let's use a new one.
+>
+> 1. At the top left, if it says ChatGPT, switch it to Codex.
+> 2. Start a new chat.
+> 3. Under the message box, choose "Full access". If you can also choose where the chat runs, choose this computer.
+> 4. Paste the same setup message again.
+
+On Windows, run every command in PowerShell, and:
 
 - Install Git, Node and the Claude Code command with Scoop. Scoop installs apps for the current user, so Windows asks for no approval.
 - Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; iex "& {$(irm get.scoop.sh)} -RunAsAdmin"`. The `-RunAsAdmin` lets Scoop's installer run when this app runs as administrator.
@@ -10,19 +31,18 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
 - Once you have installed Scoop or anything with it, start every command with this line, so the command finds what Scoop installed: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When a check still can't find what Scoop installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
 - When PowerShell refuses to run `npm` because running scripts is disabled, run `npm.cmd` in its place.
 
-In Codex, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
+In Codex on macOS, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
 
 1. Check the licence key with AI That Works:
-   - macOS: `curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
-   - Windows: `curl.exe -s -o NUL -w "%{http_code}" -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
+   - macOS: `curl -sS -w '\n%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
+   - Windows: `curl.exe -sS -w "\n%{http_code}" -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
 
-   It prints a number. Tell the user what it means in the words below, without the number:
+   It prints AI That Works' answer, then a number on its own line:
    - 200: the key works. Save it, then go to step 2:
      - macOS: `mkdir -p ~/.aithatworks && printf '%s\n' '<KEY>' > ~/.aithatworks/key && chmod 600 ~/.aithatworks/key`
      - Windows: `New-Item -ItemType Directory -Force -Path "$HOME\.aithatworks" | Out-Null; Set-Content -Encoding ascii -Path "$HOME\.aithatworks\key" -Value '<KEY>'`
-   - 401: tell the user their licence key didn't work, and to sign in at https://license.useaithatworks.com/ to get their current key. Stop here.
    - 403: tell the user their AI That Works licence has ended, and that they can renew it at <link>. Stop here.
-   - Any other number: tell the user AI That Works can't be reached right now, and to try again later. Stop here.
+   - When the number is anything other than 200 or 403, the check failed. Show the user exactly what the command printed, then stop.
 
 2. Run `git --version`. When it prints a version, go to step 3. Otherwise:
    - macOS:
