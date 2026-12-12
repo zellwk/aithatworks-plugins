@@ -28,13 +28,17 @@ Each time they reply, check your instructions again. When you can now ask, go on
 On Windows, run every command in PowerShell, and:
 
 - Install Git, Node and the Claude Code command with Scoop. Scoop installs apps for the current user, so Windows asks for no approval.
-- Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; iex "& {$(irm get.scoop.sh)} -RunAsAdmin"`. The `-RunAsAdmin` lets Scoop's installer run when this app runs as administrator.
-- In Codex, ask to run the Scoop install and every `scoop` command outside the sandbox from the start. Inside the sandbox they fail, even when the computer's IT settings allow them.
+- Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with the command for the app you're running in:
+  - Claude Code: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; iex "& {$(irm get.scoop.sh)} -RunAsAdmin"`. The `-RunAsAdmin` lets Scoop's installer run when this app runs as administrator.
+  - Codex: `Set-ExecutionPolicy RemoteSigned -Scope Process -Force; irm get.scoop.sh | iex`. It installs Scoop for the current user only, without administrator rights. The execution policy applies to this one PowerShell process, so the computer's own setting stays as it is. When Scoop's installer stops because this app runs as administrator, run the command again with `iex "& {$(irm get.scoop.sh)} -RunAsAdmin"` in place of `irm get.scoop.sh | iex`.
+- In Codex, ask to run the Scoop install and every `scoop` command outside the sandbox from the start. Inside the sandbox they fail, even when the computer's IT settings allow them. Run `scoop.cmd` in place of `scoop`, and `npm.cmd` in place of `npm`, because PowerShell can refuse to run the script versions.
 - When Scoop's installer stops outside the sandbox because of the execution policy or "FullLanguage mode", this computer's IT settings block it. Tell the user their IT team has to allow PowerShell scripts for their account. Stop here.
 - Once you have installed Scoop or anything with it, start every command with this line, so the command finds what Scoop installed: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When a check still can't find what Scoop installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
 - When PowerShell refuses to run `npm` because running scripts is disabled, run `npm.cmd` in its place.
 
 In Codex, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
+
+When Codex's automatic review refuses a command, tell the user in everyday words what the command does and what risk the review gave. Ask them to reply "I approve" when they're happy to go ahead. Once they do, ask to run the same command again.
 
 1. Check the licence key with AI That Works:
    - macOS: `curl -sS -w '\n%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
@@ -80,14 +84,10 @@ In Codex, when the sandbox blocks a command, such as a download or an install, a
    - Codex on Windows: run `scoop install codex`. Then run `codex --version`.
 
    Install the plugin for each app whose command is on the PATH:
-   - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`. Then download the user's skills, so they work from the first session:
-     1. Run `claude plugin list --json`, and read `installPath` from the entry whose `id` is `atw@aithatworks`.
-     2. Run `node "<installPath>/licence/reconnect.js"`. Use the same command on macOS and Windows.
-     3. When it prints that AI That Works is active, the skills are installed. When it also gives the time the user's trial ends, tell the user that time. Then continue.
-     4. When it prints that the request to AI That Works failed, run it once more. When it fails again, show the user the error it prints, and tell them that setup works now. Tell them the rest of their skills download when they next start Claude Code, and work from the session after that. Then continue.
+   - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`.
    - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
    When the marketplace is already added, go on to the install.
 
-6. End with a message that tells the user to start a new session and type "Set up AI That Works". Always include that phrase, even when a command you ran already told you to mention a new session. On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
+6. Tell the user to start a new session and type "Set up AI That Works". On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
    - In a desktop app, tell the user to quit the app and open it again.
    - In a terminal, tell them to close this window and run `claude` or `codex` in a new one.
