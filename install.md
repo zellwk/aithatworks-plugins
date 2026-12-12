@@ -85,6 +85,6 @@ In Codex on macOS, when the sandbox blocks a command, such as a download or an i
    - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
    When the marketplace is already added, go on to the install.
 
-6. Tell the user to start a new session and type "Set up AI That Works". On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
+6. End with a message that tells the user to start a new session and type "Set up AI That Works". Always include that phrase, even when a command you ran already told you to mention a new session. On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
    - In a desktop app, tell the user to quit the app and open it again.
    - In a terminal, tell them to close this window and run `claude` or `codex` in a new one.
