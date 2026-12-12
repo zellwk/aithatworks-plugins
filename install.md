@@ -6,32 +6,35 @@ When a step fails, tell the user what failed. Then show every command you ran fo
 
 Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system.
 
-In Codex on Windows, check your sandbox mode in your own instructions before you run anything else, because the sandbox blocks this install. When it's `danger-full-access`, go on. When it's any other mode, run nothing, send the user only this message, and wait for their reply:
+In Codex, the sandbox blocks parts of this install. Before you run anything else, check your own instructions for whether you can ask to run a command outside the sandbox. When you can ask, or when your sandbox mode is `danger-full-access`, go on. When your instructions say those requests are rejected, run nothing, send the user only this message, and wait for their reply:
 
-> Before I install anything, I need your permission.
+> Before I install anything, I need you to change one setting:
 >
-> 1. Under the message box, click "Ask for approval" and choose "Full access". This lets me install things and change files on this computer without asking each time.
-> 2. If you don't see "Full access", open Settings, click General, and turn on "Full access" under Permissions. Then come back here and choose it.
-> 3. Reply "done".
+> 1. Under the message box, click "Ask for approval" and choose "Approve for me".
+> 2. Reply "done".
 
-When they reply, check your sandbox mode again. When it's `danger-full-access`, go on. Otherwise, run nothing, send the user only this message, and stop:
+Each time they reply, check your instructions again. When you can now ask, go on. Otherwise, run nothing, and:
+
+- When they're stuck or ask a question, help them with that step, and wait for their reply.
+- When they say they've chosen "Approve for me", send them only this message, and stop:
 
 > This chat still can't set things up, so let's use a new one.
 >
 > 1. At the top left, if it says ChatGPT, switch it to Codex.
 > 2. Start a new chat.
-> 3. Under the message box, choose "Full access". If you can also choose where the chat runs, choose this computer.
+> 3. Under the message box, choose "Approve for me". If you can also choose where the chat runs, choose this computer.
 > 4. Paste the same setup message again.
 
 On Windows, run every command in PowerShell, and:
 
 - Install Git, Node and the Claude Code command with Scoop. Scoop installs apps for the current user, so Windows asks for no approval.
 - Before your first `scoop` command, run `Get-Command scoop -ErrorAction SilentlyContinue`. When it prints nothing, install Scoop with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; iex "& {$(irm get.scoop.sh)} -RunAsAdmin"`. The `-RunAsAdmin` lets Scoop's installer run when this app runs as administrator.
-- When Scoop's installer stops because of the execution policy or "FullLanguage mode", this computer's IT settings block it. Tell the user their IT team has to allow PowerShell scripts for their account. Stop here.
+- In Codex, ask to run the Scoop install and every `scoop` command outside the sandbox from the start. Inside the sandbox they fail, even when the computer's IT settings allow them.
+- When Scoop's installer stops outside the sandbox because of the execution policy or "FullLanguage mode", this computer's IT settings block it. Tell the user their IT team has to allow PowerShell scripts for their account. Stop here.
 - Once you have installed Scoop or anything with it, start every command with this line, so the command finds what Scoop installed: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. When a check still can't find what Scoop installed, tell the user to quit this app completely, open it again, and paste this prompt again. Stop here.
 - When PowerShell refuses to run `npm` because running scripts is disabled, run `npm.cmd` in its place.
 
-In Codex on macOS, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
+In Codex, when the sandbox blocks a command, such as a download or an install, ask to run that one command outside the sandbox. Codex then asks the user to approve it.
 
 1. Check the licence key with AI That Works:
    - macOS: `curl -sS -w '\n%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
