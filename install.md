@@ -84,5 +84,3 @@ In Codex on macOS, when the sandbox blocks a command, such as a download or an i
 6. Tell the user to start a new session and type "Set up AI That Works". On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
    - In a desktop app, tell the user to quit the app and open it again.
    - In a terminal, tell them to close this window and run `claude` or `codex` in a new one.
-
-   In Codex on Windows, also tell the user to choose "Full access" under the message box before they type it.
