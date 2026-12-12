@@ -60,8 +60,8 @@ In Codex, when the sandbox blocks a command, such as a download or an install, a
    - Claude Code (`claude`): run `claude plugin marketplace add zellwk/aithatworks-plugins`, then `claude plugin install atw@aithatworks`. Then download the user's skills, so they work from the first session:
      1. Run `claude plugin list --json`, and read `installPath` from the entry whose `id` is `atw@aithatworks`.
      2. Run `node "<installPath>/licence/reconnect.js"`. Use the same command on macOS and Windows.
-     3. When it prints that AI That Works is active, the skills are installed. When it also says when their trial ends, tell the user. Then continue.
-     4. When it prints that it can't reach AI That Works, run it once more. When it prints the same again, tell the user that setup works now, and that the rest of their skills download when they next start Claude Code and work from the session after that. Then continue.
+     3. When it prints that AI That Works is active, the skills are installed. When it also gives the time the user's trial ends, tell the user that time. Then continue.
+     4. When it prints that it can't reach AI That Works, run it once more. When it prints the same again, tell the user that setup works now. Tell them the rest of their skills download when they next start Claude Code, and work from the session after that. Then continue.
    - Codex (`codex`): run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
    When the marketplace is already added, go on to the install.
 
