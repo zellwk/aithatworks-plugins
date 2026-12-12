@@ -6,17 +6,21 @@ When a step fails, tell the user what failed. Then show every command you ran fo
 
 Find out first whether this computer runs macOS or Windows. In each step, follow only the lines for that system.
 
-In Codex, the sandbox blocks parts of this install. Before you run anything else, check your own instructions for whether you can ask to run a command outside the sandbox. When you can ask, or when your sandbox mode is `danger-full-access`, go on. When your instructions say those requests are rejected, run nothing, send the user only this message, and wait for their reply:
+In Codex, the sandbox blocks parts of this install. When your sandbox mode is `danger-full-access`, go on. Otherwise, ask to run step 1's licence check outside the sandbox before you run anything else. When it runs, go on with the install. When Codex answers that this chat can't ask, run nothing else, send the user only this message, and wait for their reply:
 
 > Before I install anything, I need you to change one setting:
 >
 > 1. Under the message box, click "Ask for approval" and choose "Approve for me".
 > 2. Reply "done".
 
-Each time they reply, check your instructions again. When you can now ask, go on. Otherwise, run nothing, and:
+After every reply, ask to run the licence check outside the sandbox again, even when you've already sent them to a new chat. When it runs, go on with the install. When this chat still can't ask:
 
 - When they're stuck or ask a question, help them with that step, and wait for their reply.
-- When they say they've chosen "Approve for me", send them only this message, and stop:
+- The first time they say it's done, send them only this message, and wait for their reply:
+
+> I still can't install anything. Check that it says "Approve for me" under the message box, then reply "done".
+
+- When they say it's done again, send them only this message, and wait for their reply:
 
 > This chat still can't set things up, so let's use a new one.
 >
