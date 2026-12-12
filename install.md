@@ -91,8 +91,8 @@ When Codex's automatic review refuses a command, tell the user in everyday words
      2. Run `node "<installPath>/licence/reconnect.js"`. Use the same command on macOS and Windows.
      3. When it prints that AI That Works is active, the skills are installed. When it also gives the time the user's trial ends, tell the user that time. Then continue.
      4. When it prints that the request to AI That Works failed, run it once more. When it fails again, show the user the error it prints, and tell them that setup works now. Tell them the rest of their skills download when they next start Claude Code, and work from the session after that. Then continue.
-   - Codex: run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin add atw@aithatworks`. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
-   When the marketplace is already added, go on to the install.
+   - Codex: run `codex plugin marketplace add zellwk/aithatworks-plugins`, then `codex plugin marketplace upgrade aithatworks`, then `codex plugin add atw@aithatworks`. Run all three outside the sandbox, even when AI That Works is already installed, because the upgrade is what brings an older copy up to date. The first time Codex runs a plugin command on a computer, it downloads its plugin catalog, which takes 2 to 3 minutes. Before you run these, tell the user the install can take a few minutes, and wait for each command to finish.
+   When the marketplace is already added, go on to the next command.
 
 6. End with a message that tells the user to start a new session and type "Set up AI That Works". Always include that phrase, even when a command you ran already told you to mention a new session. On Windows, when this run installed anything with Scoop, that session has to start in a freshly opened app, because the app reads the new PATH only when it opens:
    - In a desktop app, tell the user to quit the app and open it again.
