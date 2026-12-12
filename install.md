@@ -8,13 +8,19 @@ Find out first whether this computer runs macOS or Windows. In each step, follow
 
 In Codex on Windows, check your sandbox mode in your own instructions before you run anything else, because the sandbox blocks this install. When it's `danger-full-access`, go on. When it's any other mode, run nothing, send the user only this message, and wait for their reply:
 
-> Before I install anything, I need your permission.
+> Before I install anything, I need Full access to this computer. It lets me install things and change files without asking each time. Here's how to turn it on:
 >
-> 1. Under the message box, click "Ask for approval" and choose "Full access". This lets me install things and change files on this computer without asking each time.
-> 2. If you don't see "Full access", open Settings, click General, and turn on "Full access" under Permissions. Then come back here and choose it.
-> 3. Reply "done".
+> 1. Press Ctrl and the comma key together to open Settings.
+> 2. Click General.
+> 3. Under Permissions, turn on "Full access" and click Confirm. If it's already on, go to the next step.
+> 4. Come back to this chat. Under the message box, click "Ask for approval" or "Approve for me", and choose "Full access". If a window asks you to confirm, click Confirm.
+> 5. Reply "done".
 
-When they reply, check your sandbox mode again. When it's `danger-full-access`, go on. Otherwise, run nothing, send the user only this message, and stop:
+Each time they reply, check your sandbox mode again. When it's `danger-full-access`, go on. Otherwise, run nothing, and:
+
+- When they can't find "Full access" under the message box, tell them it only shows there once it's turned on in Settings. Take them through steps 1 to 3 again, and wait for their reply.
+- When they're stuck on another step or ask a question, help them with that step, and wait for their reply.
+- When they say they've chosen "Full access", send them only this message, and stop:
 
 > This chat still can't set things up, so let's use a new one.
 >
