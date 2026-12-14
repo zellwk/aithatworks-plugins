@@ -53,6 +53,8 @@ Before step 1, tell the user what you're about to install, in these words. Then 
 >
 > - **Node** runs the plugin's tools.
 > - **Git** lets your AI app download the plugin's updates.
+>
+> If you're curious about what's inside, you can see every skill at https://useaithatworks.com/skills/
 
 1. Check the licence key with AI That Works:
    - macOS: `curl -sS -w '\n%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
