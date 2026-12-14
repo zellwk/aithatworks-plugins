@@ -45,6 +45,15 @@ In Codex, when the sandbox blocks a command, such as a download or an install, a
 
 When Codex's automatic review refuses a command, tell the user in everyday words what the command does and what risk the review gave. Ask them to reply "I approve" when they're happy to go ahead. Once they do, ask to run the same command again.
 
+Before step 1, tell the user what you're about to install, in these words. Then go on to step 1 without waiting for a reply.
+
+> AI That Works is a set of tools and skills that we provide to make it easier to get AI to work for you. I'll install it as a plugin, so its tools and skills update automatically.
+>
+> It needs two free programs, which I'll install if you don't have them yet:
+>
+> - **Node** runs the plugin's tools.
+> - **Git** lets your AI app download the plugin's updates.
+
 1. Check the licence key with AI That Works:
    - macOS: `curl -sS -w '\n%{http_code}' -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
    - Windows: `curl.exe -sS -w "\n%{http_code}" -H "Authorization: Bearer <KEY>" https://app.useaithatworks.com/api/licence`
