@@ -7,7 +7,7 @@
       "source": {
         "source": "npm",
         "package": "@useaithatworks/atw",
-        "version": "3.14.2",
+        "version": "3.15.0",
         "registry": "https://registry.useaithatworks.com"
       },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
