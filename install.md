@@ -64,7 +64,7 @@ Before step 1, tell the user what you're about to install, in these words. Then 
    - 200: the key works. Save it, then go to step 2:
      - macOS: `mkdir -p ~/.aithatworks && printf '%s\n' '<KEY>' > ~/.aithatworks/key && chmod 600 ~/.aithatworks/key`
      - Windows: `New-Item -ItemType Directory -Force -Path "$HOME\.aithatworks" | Out-Null; Set-Content -Encoding ascii -Path "$HOME\.aithatworks\key" -Value '<KEY>'`
-   - 403: tell the user their AI That Works licence has ended, and that they can renew it at <link>. Stop here.
+   - 403: tell the user their AI That Works licence has ended, and that they can renew it at https://club.useaithatworks.com/join/. Stop here.
    - When the number is anything other than 200 or 403, the check failed. Show the user exactly what the command printed, then stop.
 
 2. Run `git --version`. When it prints a version, go to step 3. Otherwise:
